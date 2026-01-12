@@ -1,0 +1,60 @@
+@import "tailwindcss";
+
+
+body{
+    background-color: #F1F2F4;
+}
+
+
+#app {
+  height: 100%;
+}
+.swiper {
+  width: 100%;
+  height: 100%;
+}
+
+.swiper-slide {
+  text-align: center;
+  font-size: 18px;
+  background: #444;
+
+  /* Center slide text vertically */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.swiper-slide img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.swiper-button-prev{
+    background-color: white;
+    width: 40px !important;
+    height: 80px !important;
+    border-radius: 0px 5px 5px 0px;
+    left: 0 !important;
+    align-items: center !important;
+    box-shadow: #444 !important;
+}
+.swiper-navigation-icon{
+    width: 10px !important;
+    height: 15px !important;
+    align-items: center;
+}
+
+.swiper-button-next{
+       background-color: white;
+    width: 40px !important;
+    height: 80px !important;
+    border-radius: 5px 0px 0px 5px;
+    right: 0 !important;
+    align-items: center !important;
+}
+.text-center{
+  background-color: white;
+}
+
