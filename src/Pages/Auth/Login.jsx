@@ -1,30 +1,37 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import axios from 'axios';
 import toast from 'react-hot-toast';
 import Header2 from '../../Components/Header2';
+import { useLoginMutation } from '../../services/authService';
 
 const Login = () => {
     const [email,SetEmail] = useState("");
     const [password,SetPassword] = useState("");
+   const [loginAccount, {isLoading, isError, isSuccess, error, data}]  = useLoginMutation();
 
+   useEffect(() => {
+    if(isSuccess && data ){
+      console.log(data)
+      toast.success("Login Successfull");
+      localStorage.setItem("token",data.token)
+    }
+    if(isError){
+      console.log(error.data)
+      toast.error(error.data)
+    }
+
+   },[isLoading, isError, isSuccess, error, data]);
 
     const HandleSubmit = async(e) => {
          e.preventDefault();
-       try {
+       
          if(email ==="" && password ===""){
         alert("fill email and password");
-     }
-
-     const res = await axios.post("https://dummyjson.com/auth/login",{
-        username: email,
-        password
-     })
-
+        return;
+         }
+        await loginAccount({username:email,password:password}).unwrap();
         
-       } catch (error) {
-        console.log(error?.response?.data?.message || "Server Error")
-        alert(error?.response?.data?.message || "Server Error");
-       }
+       
 
     }
 
@@ -97,9 +104,10 @@ const Login = () => {
 
             <button
               type="submit"
+              disabled={isLoading}
               className="w-full bg-[#FB641B] text-white py-3 rounded-sm font-semibold shadow-sm hover:shadow-md transition-shadow uppercase tracking-wide"
             >
-              Login {/* Changed from "Request OTP" to "Login" for accuracy */}
+            {isLoading ? "Loading..." : "Login"}
             </button>
           </form>
 
